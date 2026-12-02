@@ -21,9 +21,7 @@ idIdentificacao_civil INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   RG_num VARCHAR(15) UNIQUE NOT NULL,
   CPF VARCHAR (11) UNIQUE NOT NULL, 
   sexo ENUM ('FEMININO', 'MASCULINO') NOT NULL,
-  data_de_nascimento DATE('DD/MM/AAAA') UNIQUE NOT NULL ,
-   -- coluna automatica que calcula a idade baseada no dia de hoje
-  idade INT GENERATED ALWAYS AS (TIMESTAMPDIFF(YEAR, data_de_nascimento, CURDATE())) VIRTUAL,
+  data_de_nascimento DATE UNIQUE NOT NULL ,
   estado_civil ENUM('Solteiro(a)', 'Casado(a)', 'Divorciado(a)', 'Viuvo(a)', 'Separado(a)') NOT NULL,
   
 );
@@ -140,6 +138,7 @@ cep CHAR(8) NOT NULL
 -- CONCEITO: Consolida o agendamento cruzando o profissional escalado e o hospital local.
 -- RELACIONAMENTO N:M RESOLVIDO: Traz as chaves substitutas das tabelas pai como Foreign Keys.
 -- =========================================================================
+
 CREATE TABLE Plantao (
 -- SURROGATE KEY DO PLANTÃO
 idPlantao INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
