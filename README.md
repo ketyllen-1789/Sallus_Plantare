@@ -7,4 +7,5 @@ Repositório criado para desenvolver o produto de software.
 
 
 - cadastrar usuario
+- Organização entre profissionais 
 - relatório mensal de plantões 
