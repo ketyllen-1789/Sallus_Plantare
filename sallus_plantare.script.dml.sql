@@ -33,7 +33,9 @@ VALUE ('CRM', '231698', 'RN'),
 VALUE ('CRM', '231693', 'RN');
 
 
--- para facilidade de pesquisa e facilidade de 
+-- O "endereço" do cidadão, dito como domicílio, possui no Direito Civil brasileiro, 
+-- grande relevância, principalmente quando se diz respeito a questões de competência territorial para a prática de atos legais, jurídicos e para efeitos de atribuição de direitos e deveres.
+-- este endereço do profissional serve para "oficializar" e confirmar moradia brasileira. 
 
 -- (Agora, é preciso colocar os INSERTs que satisfaça essa necessidade.)
 INSERT INTO Endereco_do_profissional (logradouro, numero_endereco, bairro, cidade, uf_endereco, cep)
@@ -44,13 +46,23 @@ VALUE ('Rua Navegantes De Oliveira', '908', 'Natal',  'centro' 'RN', '59459000')
 VALUE ('Rua Coronel Cascudo', '234', 'Tirol', 'Natal', 'RN', '59673000');
 
 
+
+-- email de uso e cadastro do profissional, podendo ser email de cunho pessoal ou profissional/ desde que seja um email ativo do profissional
+-- Para fins de informações, entrega e envio de mensagens, arquivos e etc.  
+
 -- (Agora, é preciso colocar os INSERTs que satisfaça essa necessidade.)
+
 INSERT INTO  ProfissionalEmail (email)
 VALUE ('anaferrerira56@gmail.com'),
 VALUE ('nascimento90klebber@gmail.com'),
 VALUE ('fagantonio96@gmail.com'),
 VALUE ('chferreira35@gmail.com'),
 VALUE ('nikolaoliver97@gmail.com');
+
+-- esta instituição será onde o profissional atuará no plantão/
+-- Cadastra os hospitais, UPAs e clínicas onde as escalas acontecem,
+-- tipo do estabelecimento 'Hospital', 'UPA', 'UBS', 'Clínica Privada'.
+
 -- (Agora, é preciso colocar os INSERTs que satisfaça essa necessidade.)
 INSERT INTO  Instituicao_medica (nome_fantasia, razao_social, CNPJ, tipo_estabelecimento, logradouro, numero, bairro, cidade, uf, cep)
 VALUE ('Instituição Doutor Araujo', 'Hospital Doutor Araujo LTDA', '12345671489000357', 'Hospital', 'Rua Centro', '1800', 'Centro', 'Natal', 'RN', '59000-000'),
@@ -60,10 +72,26 @@ VALUE ('UBS Vida Nova', 'Unidade Basica de Saude Vida Nova', '6859423000234000',
 VALUE ('Instituição Doutor Araujo', 'Hospital Doutor Araujo LTDA', '12345671489000357', 'Hospital', 'Rua Centro', '1800', 'Centro', 'Natal', 'RN', '59000-000');
 
 
+-- Para a organização entre os profissionais e status dos plantões de acordo com os dias e turnos, 
+
+-- contexto: haverá precisão na emergencia/pronto socorro do neurologista, do cardiologista, e do clinico geral, e na enfermaria da urgência precisará de enfermeiro(a)s
+-- por que de acordo com as estatíticas do dia anterior e ultimas semanas no mês dezembro há 
+-- mais casos de quadros agudos de do sistema nervoso central ou periférico ex; AVC isquêcimico ou hemorrágico, crises compulsivas prolongadas, alterações súbitas de consciência ou força, 
+-- emergências cardiovasculares como infarto agudo do miorcádio e dor toráxica, arritimias e paradas cardiorrespiratórias, insuficiência cardíacas etc..
+-- e o clínico geral atua nos demais casos gerais
+
+-- na enfermaria, para o dia 03/12/2026, até o momento apenas uma enfermeira confirmou, e será aguardado a confirmação dos demais profissionais...
+
+-- Há uma cirurgia agendada para o dia 04/12/2026, o cirurgião bucomaxilofacial realizará uma cirurgia de alto complexidade, cujo foi agendada pela familia de um paciente o qual se acidentou
+-- durante a ida ao trabalho, houve uma colisão entre dois carros... e o paciente fraturou o côndilo mandibular (articulação da mandíbula) e precisará de uma cirurgia de redução aberta e fixação interna 
+-- ( por conta do grave deslocamento).
+
+
 -- (Agora, é preciso colocar os INSERTs que satisfaça essa necessidade.)
 INSERT INTO Plantao (data_plantao, turno, setor, status_plantao)
-VALUE ('25/11/2026', 'Plantão 24h', 'Enfermaria', 'Realizado' ),
-VALUE ('26/11/2026','Plantão 24h', 'Emergência/Pronto Socorro', 'Confirmado'  ),
-VALUE ('27/11/2026', 'Plantão 24h','Emergência/Pronto Socorro', 'Agendado'  ),
-VALUE ('28/11/2026', 'Plantão 24h',  'Centro Cirúrgico', 'Agendado');
-VALUE ('27/11/2026', 'Plantão 24h','Emergência/Pronto Socorro', 'Agendado'  ),
+VALUE ('03/12/2026', 'Plantão 24h', 'Enfermaria', 'Confirmado' ),
+VALUE ('03/12/2026','Plantão 24h', 'Emergência/Pronto Socorro', 'Confirmado'  ),
+VALUE ('03/12/2026', 'Plantão 24h','Emergência/Pronto Socorro', 'Agendado'  ),
+VALUE ('04/12/2026', 'Noturno',  'Centro Cirúrgico', 'Agendado'),
+VALUE ('03/12/2026', 'Plantão 24h','Emergência/Pronto Socorro', 'Confirmado'  );
+
